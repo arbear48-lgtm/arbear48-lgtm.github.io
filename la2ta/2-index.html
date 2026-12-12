@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>لقطة — مجموعة متاجر منتجات مختارة للبيت</title>
+<meta name="description" content="مجموعة متاجر منتجات مختارة للبيت. الدفع عند الاستلام وتوصيل لكل المحافظات.">
+<meta property="og:title" content="لقطة — مجموعة متاجر منتجات مختارة للبيت">
+<meta property="og:description" content="الدفع عند الاستلام وتوصيل لكل المحافظات.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#0b2239">
+<style>
+  :root {
+    --navy: #0b2239;
+    --navy-soft: #16324f;
+    --amber: #c8a24c;
+    --ink: #1d2733;
+    --muted: #5a6675;
+    --line: #e3e6ea;
+    --card: #ffffff;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  body {
+    background: var(--navy);
+    color: var(--ink);
+    font-family: "Segoe UI", "Noto Kufi Arabic", "Noto Naskh Arabic", Tahoma, system-ui, -apple-system, sans-serif;
+    line-height: 1.65;
+    -webkit-text-size-adjust: 100%;
+  }
+  .page {
+    max-width: 560px;
+    margin: 0 auto;
+    padding: 20px 16px 40px;
+  }
+  .card {
+    background: var(--card);
+    border-radius: 26px;
+    padding: 32px 22px 26px;
+    box-shadow: 0 18px 50px rgba(0, 0, 0, .28);
+  }
+
+  /* Brand */
+  .brand { text-align: center; padding-bottom: 6px; }
+  .logo { width: 128px; height: 128px; display: block; margin: 0 auto 14px; }
+  .name { margin: 0; font-size: 44px; line-height: 1.1; font-weight: 800; color: var(--navy); letter-spacing: -.5px; }
+  .kind { margin: 8px 0 0; font-size: 15px; font-weight: 700; color: var(--amber); letter-spacing: .5px; }
+  .tagline { margin: 12px auto 0; max-width: 22em; font-size: 18px; color: var(--muted); }
+
+  .rule { height: 1px; background: var(--line); margin: 26px 0 22px; border: 0; }
+
+  /* Section label */
+  .section-title { margin: 0 0 14px; font-size: 20px; font-weight: 800; color: var(--navy); }
+  .section-label { margin: 0 0 4px; font-size: 13px; font-weight: 700; color: var(--amber); }
+
+  /* Store card */
+  .store {
+    display: block;
+    border: 1px solid var(--line);
+    border-inline-start: 5px solid var(--amber);
+    border-radius: 18px;
+    padding: 18px;
+    background: #fbfcfd;
+    text-decoration: none;
+    color: inherit;
+  }
+  .store-name { font-size: 24px; font-weight: 800; color: var(--navy); }
+  .store-desc { margin: 6px 0 16px; font-size: 17px; color: var(--muted); }
+  .btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-height: 54px;
+    padding: 12px 20px;
+    border-radius: 14px;
+    font-size: 18px;
+    font-weight: 700;
+    text-decoration: none;
+    text-align: center;
+  }
+  .btn-primary { background: var(--navy); color: #fff; }
+  .btn-primary:active { background: var(--navy-soft); }
+  .btn-outline { background: #fff; color: var(--navy); border: 2px solid var(--navy); }
+  .btn svg { width: 20px; height: 20px; flex: none; }
+
+  /* Contact */
+  .contact { margin-top: 28px; }
+  .note {
+    margin-top: 26px;
+    padding: 16px 18px;
+    border-radius: 16px;
+    background: #f4efe4;
+    color: #4a3f22;
+    font-size: 16px;
+    text-align: center;
+  }
+  .note strong { color: var(--navy); }
+  .foot { margin: 22px 0 0; text-align: center; font-size: 13px; color: #8b97a5; }
+  @media (min-width: 480px) {
+    .logo { width: 144px; height: 144px; }
+    .name { font-size: 52px; }
+    .card { padding: 40px 32px 30px; }
+  }
+</style>
+</head>
+<body>
+<div class="page">
+  <main class="card">
+    <header class="brand">
+      <svg class="logo" viewBox="0 0 1024 1024" role="img" aria-label="لوجو لقطة">
+        <rect width="1024" height="1024" rx="224" fill="#0b2239"/>
+        <g fill="none" stroke="#c8a24c" stroke-width="58" stroke-linecap="round">
+          <path d="M188 336V248a60 60 0 0 1 60-60h88"/>
+          <path d="M688 188h88a60 60 0 0 1 60 60v88"/>
+          <path d="M836 688v88a60 60 0 0 1-60 60h-88"/>
+          <path d="M336 836h-88a60 60 0 0 1-60-60v-88"/>
+        </g>
+        <path fill="#c8a24c" d="M512 330c10 128 44 162 172 172-128 10-162 44-172 172-10-128-44-162-172-172 128-10 162-44 172-172z"/>
+      </svg>
+      <h1 class="name">لقطة</h1>
+      <p class="kind">مجموعة متاجر</p>
+      <p class="tagline">مجموعة متاجر منتجات مختارة للبيت.</p>
+    </header>
+
+    <hr class="rule">
+
+    <section>
+      <p class="section-label">المتاجر</p>
+      <h2 class="section-title">متاجرنا</h2>
+      <a class="store" href="https://la2ta-eg.dukan.shop/">
+        <div class="store-name">لقطة</div>
+        <p class="store-desc">منتجات مختارة للبيت بأجهزة عملية، والدفع عند الاستلام.</p>
+        <span class="btn btn-primary">
+          تسوق
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5"/><path d="M12 19l-7-7 7-7"/></svg>
+        </span>
+      </a>
+    </section>
+
+    <section class="contact">
+      <p class="section-label">تواصل</p>
+      <h2 class="section-title">اطلب أو اسأل</h2>
+      <a class="btn btn-outline" href="https://wa.me/201558499703">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.6 2 2.2 6.4 2.2 11.84c0 1.9.5 3.68 1.44 5.22L2 22l5.06-1.6a9.9 9.9 0 0 0 4.98 1.34h.01c5.43 0 9.84-4.4 9.84-9.84C21.89 6.4 17.47 2 12.04 2zm0 17.94a8.1 8.1 0 0 1-4.14-1.14l-.3-.18-3 .95.96-2.93-.19-.3a8.06 8.06 0 0 1-1.24-4.3c0-4.48 3.65-8.12 8.14-8.12a8.12 8.12 0 0 1 8.1 8.13c0 4.48-3.64 8.12-8.12 8.12zm4.47-6.08c-.24-.12-1.45-.71-1.67-.79-.22-.08-.38-.12-.55.12-.16.24-.63.79-.77.95-.14.16-.28.18-.52.06a6.6 6.6 0 0 1-1.95-1.2 7.3 7.3 0 0 1-1.35-1.68c-.14-.24-.02-.37.1-.49.11-.11.24-.28.36-.42.12-.14.16-.24.24-.4.08-.16.04-.3-.02-.42-.06-.12-.55-1.33-.75-1.82-.2-.48-.4-.41-.55-.42h-.47c-.16 0-.42.06-.64.3-.22.24-.84.82-.84 2 0 1.18.86 2.32.98 2.48.12.16 1.7 2.6 4.12 3.64.58.25 1.03.4 1.38.51.58.18 1.11.16 1.53.1.46-.07 1.45-.59 1.65-1.16.2-.57.2-1.06.14-1.16-.06-.1-.22-.16-.46-.28z"/></svg>
+        واتساب 01558499703
+      </a>
+    </section>
+
+    <p class="note"><strong>الدفع عند الاستلام</strong> وتوصيل لكل المحافظات.</p>
+    <p class="foot">آخر تحديث: ديسمبر 2026</p>
+  </main>
+</div>
+</body>
+</html>
