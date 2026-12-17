@@ -30,3 +30,20 @@ section{padding:78px 0}.section-head{text-align:center;margin-bottom:38px}.eyebr
 .portrait-inner img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 30%;z-index:0}
 .portrait-inner b,.portrait-inner small{position:relative;z-index:1;display:block}
 .portrait-inner{display:grid;align-content:end;gap:2px;padding:14px;min-height:320px;background:linear-gradient(180deg,rgba(10,10,12,0) 45%,rgba(10,10,12,.88))}
+
+/* mobile nav: hamburger, no horizontal scroll */
+.nav-toggle{display:none}
+.burger{display:none;width:42px;height:36px;border:1px solid var(--gold);border-radius:9px;cursor:pointer;place-content:center;gap:5px;padding:0 10px}
+.burger span{display:block;height:2px;background:var(--gold2);border-radius:2px}
+@media(max-width:850px){
+  .nav{position:relative}
+  .burger{display:grid;margin-inline-start:auto}
+  nav{display:none;order:4;width:100%;flex-direction:column;gap:2px;padding:8px 0 4px;overflow:visible;border-top:1px solid #2e2418;margin-top:8px}
+  .nav-toggle:checked ~ nav{display:flex}
+  nav a{padding:9px 6px;border-bottom:1px solid #1d1710}
+  nav a:last-child{border-bottom:0}
+  .lang{order:3;margin-inline-start:10px}
+}
+/* tighten the selected work section on the home page */
+section:has(> .wrap > .work-grid){padding-bottom:44px}
+section:has(> .wrap > .work-grid) .section-head{margin-bottom:26px}
