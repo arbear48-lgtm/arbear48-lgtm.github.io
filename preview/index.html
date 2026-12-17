@@ -546,7 +546,7 @@ header{top:30px}
 .ba-head{display:flex;align-items:flex-end;justify-content:space-between;gap:22px;margin-bottom:16px;flex-wrap:wrap}
 .ba-head h3{margin:6px 0 0;font-size:clamp(18px,2vw,25px)}
 .ba-head p{margin:0;color:var(--dim);font-size:13.5px;max-width:44ch;line-height:1.8}
-.ba-stage{position:relative;aspect-ratio:16/9;overflow:hidden;border:1px solid var(--line);
+.ba-stage{position:relative;aspect-ratio:1080/1220;max-width:660px;margin:0 auto;overflow:hidden;border:1px solid var(--line);
   border-radius:calc(var(--radius) + 4px);background:#0a0a0c;cursor:ew-resize;touch-action:pan-y;
   --p:50%;box-shadow:var(--shadow);isolation:isolate}
 .ba-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;
@@ -563,7 +563,7 @@ header{top:30px}
   border:1px solid rgba(214,173,85,.32);background:rgba(6,6,8,.62);color:var(--gold2);z-index:2}
 .ba-tag-raw{left:12px}
 .ba-tag-final{right:12px}
-@media (max-width:600px){.ba-stage{aspect-ratio:4/3}.ba-grip{width:40px;height:40px}.ba-tag{bottom:9px;font-size:9.5px}}
+@media (max-width:600px){.ba-stage{max-width:100%}.ba-grip{width:40px;height:40px}.ba-tag{bottom:9px;font-size:9.5px}}
 
 /* the one 3D element */
 .araby3d-wrap{position:absolute;left:18px;bottom:18px;width:clamp(120px,11vw,168px);aspect-ratio:1;z-index:4;
@@ -748,17 +748,17 @@ header{top:30px}
           <div>
             <span class="sc">SC 01 · B</span>
             <div class="eyebrow">Before / After</div>
-            <h3 data-en="The same frame, raw and finished">نفس الفريم، خام ونهائي</h3>
+            <h3 data-en="From the store photo to the finished ad">من صورة المتجر للإعلان النهائي</h3>
           </div>
-          <p data-en="Drag the line: the raw frame on the left, the finished ad on the right.">اسحب الخط: الفريم الخام على الشمال، والإعلان النهائي على اليمين.</p>
+          <p data-en="Drag the line: the store product photo on the left, the finished ad on the right.">اسحب الخط: صورة المنتج من المتجر على الشمال، والإعلان النهائي على اليمين.</p>
         </div>
         <div class="ba-stage" id="baStage">
           <img class="ba-img" src="assets/ba-after.jpg" alt="الإعلان النهائي" width="1080" height="608" loading="lazy" decoding="async">
           <div class="ba-raw-wrap">
-            <img class="ba-img" src="assets/ba-before.jpg" alt="الفريم الخام" width="1080" height="608" loading="lazy" decoding="async">
+            <img class="ba-img" src="assets/ba-before.jpg" alt="صورة المنتج من المتجر" width="1080" height="608" loading="lazy" decoding="async">
           </div>
-          <span class="ba-tag ba-tag-raw" data-en="Raw">خام</span>
-          <span class="ba-tag ba-tag-final" data-en="Final">نهائي</span>
+          <span class="ba-tag ba-tag-raw" data-en="Store photo">صورة المتجر</span>
+          <span class="ba-tag ba-tag-final" data-en="Finished ad">الإعلان النهائي</span>
           <div class="ba-handle" id="baHandle" role="slider" tabindex="0" aria-label="اسحب للمقارنة" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50">
             <span class="ba-grip" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M9 6 4 12l5 6M15 6l5 6-5 6"/></svg></span>
           </div>
