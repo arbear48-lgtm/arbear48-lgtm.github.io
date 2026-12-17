@@ -25,3 +25,8 @@ section{padding:78px 0}.section-head{text-align:center;margin-bottom:38px}.eyebr
 .ba img{width:100%;height:100%;object-fit:cover;display:block}
 .ba figcaption{position:absolute;inset-block-end:10px;inset-inline-start:10px;font-size:10.5px;letter-spacing:.14em;background:rgba(10,10,12,.72);border-radius:999px;padding:4px 10px}
 @media (max-width:700px){.ba{grid-template-columns:1fr}}
+
+.portrait-inner{position:relative;overflow:hidden;border-radius:12px}
+.portrait-inner img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 30%;z-index:0}
+.portrait-inner b,.portrait-inner small{position:relative;z-index:1;display:block}
+.portrait-inner{display:grid;align-content:end;gap:2px;padding:14px;min-height:320px;background:linear-gradient(180deg,rgba(10,10,12,0) 45%,rgba(10,10,12,.88))}
