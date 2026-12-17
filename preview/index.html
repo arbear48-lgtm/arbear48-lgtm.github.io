@@ -9,11 +9,11 @@
 <meta property="og:type" content="website">
 <meta property="og:title" content="أحمد عربي · خدمات رقمية شاملة">
 <meta property="og:description" content="إعلانات وفيديو، أنيميشن، إدارة سوشيال، ومحتوى بالـAI. من الفكرة للتنفيذ، وجاهز للنشر.">
-<meta property="og:image" content="https://arbear48-lgtm.github.io/ahmed-profile/og.jpg">
+<meta property="og:image" content="https://arbear48-lgtm.github.io/preview/assets/og.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:image" content="https://arbear48-lgtm.github.io/ahmed-profile/og.jpg">
+<meta name="twitter:image" content="https://arbear48-lgtm.github.io/preview/assets/og.jpg">
 <link rel="icon" type="image/png" href="favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -62,9 +62,9 @@ header{position:sticky;top:0;z-index:40;background:color-mix(in srgb,var(--bg) 8
 .nav-links a:hover::after{transform:scaleX(1)}
 .nav-tools{display:flex;align-items:center;gap:10px;flex:0 0 auto}
 .lang{display:flex;align-items:center;gap:2px;border:1px solid var(--line);border-radius:999px;padding:3px}
-.lang button{background:none;border:0;color:var(--dim);font:inherit;font-size:11px;letter-spacing:.1em;padding:4px 9px;border-radius:999px;cursor:pointer}
+.lang button{background:none;border:0;color:var(--dim);font:inherit;font-size:11px;letter-spacing:.1em;padding:4px 9px;min-width:44px;min-height:44px;display:inline-flex;align-items:center;justify-content:center;border-radius:999px;cursor:pointer}
 .lang button[aria-pressed="true"]{background:var(--goldsoft);color:var(--gold2)}
-.iconbtn{width:34px;height:34px;display:grid;place-items:center;border:1px solid var(--line);border-radius:999px;background:none;color:var(--dim);cursor:pointer}
+.iconbtn{width:44px;height:44px;display:grid;place-items:center;border:1px solid var(--line);border-radius:999px;background:none;color:var(--dim);cursor:pointer}
 .iconbtn:hover{color:var(--gold);border-color:var(--line2)}
 .btn{display:inline-flex;align-items:center;gap:9px;font:inherit;font-size:13.5px;font-weight:600;padding:11px 20px;border-radius:999px;cursor:pointer;border:1px solid transparent;transition:.22s;white-space:nowrap}
 .btn-gold{background:linear-gradient(180deg,var(--gold2),var(--gold));color:#1a1508;box-shadow:0 10px 26px rgba(201,162,39,.22)}
@@ -96,9 +96,9 @@ html[data-theme="light"] .hero p{color:#4c463c}
    linear-gradient(180deg,var(--panel2),var(--bg2));
    box-shadow:var(--shadow);overflow:hidden;isolation:isolate}
 .stage .grid-lines{position:absolute;inset:0;background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:44px 44px;opacity:.5;mask-image:radial-gradient(120% 80% at 60% 40%,#000,transparent 78%)}
-.portrait{position:absolute;inset-inline:auto;inset-inline-start:50%;top:50%;transform:translate(-50%,-50%) rotate(-1.6deg);width:min(50%,290px);margin:0;border:1px solid var(--line2);border-radius:12px;overflow:hidden;background:var(--panel);box-shadow:0 26px 60px rgba(0,0,0,.6)}
-html[dir="rtl"] .portrait{transform:translate(50%,-50%) rotate(1.6deg)}
-.portrait img{width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;object-position:50% 50%;filter:saturate(.96) contrast(1.03)}
+.portrait{position:absolute;inset:0;width:100%;height:100%;margin:0;border:0;border-radius:0;overflow:hidden;background:transparent;box-shadow:none}
+html[dir="rtl"] .portrait{transform:none}
+.portrait img{width:100%;height:100%;object-fit:cover;object-position:50% 62%;filter:saturate(.96) contrast(1.03)}
 .portrait figcaption{position:absolute;inset-inline:0;bottom:0;padding:26px 14px 10px;background:linear-gradient(transparent,rgba(6,6,8,.9));color:var(--gold2);font-size:11px;letter-spacing:.18em;text-align:center}
 .prop{position:absolute;color:var(--gold);opacity:.62;stroke-width:1.4;fill:none;stroke:currentColor}
 .prop-camera{width:23%;inset-inline-start:2.5%;bottom:7%}
@@ -106,6 +106,7 @@ html[dir="rtl"] .portrait{transform:translate(50%,-50%) rotate(1.6deg)}
 .prop-reel{width:17%;inset-inline-end:4%;bottom:10%}
 .prop-lamp{width:17%;inset-inline-end:5%;top:5%}
 .prop .fill{fill:currentColor;stroke:none;opacity:.18}
+.stage .prop,.grid-lines,.lamp-glow{display:none}
 .lamp-glow{position:absolute;inset-inline-end:6%;top:9%;width:22%;aspect-ratio:1;border-radius:50%;background:radial-gradient(closest-side,rgba(227,196,106,.45),transparent 72%);filter:blur(6px);pointer-events:none}
 
 /* ---------- work ---------- */
@@ -203,7 +204,6 @@ footer{border-top:1px solid var(--line);background:linear-gradient(180deg,var(--
 @media (max-width:430px){
   .work-grid{grid-template-columns:1fr}
   .card .media video{aspect-ratio:9/16}
-  .portrait{width:60%}
 }
 
 /* ---------- motion layer ---------- */
@@ -344,6 +344,15 @@ html[dir="rtl"] .wordmark{transform:translate(50%,-50%) rotate(1.4deg)}
 .wm-line{font-family:Marcellus,serif;letter-spacing:.42em;font-size:11.5px;color:var(--dim)}
 .wm-sub{font-size:10.5px;letter-spacing:.26em;color:var(--dim2)}
 @media (prefers-reduced-motion:reduce){.wordmark::after{animation:none}}
+@media (max-width:900px){
+  .btn-sm{min-height:44px;padding-top:11px;padding-bottom:11px}
+  .fbar a{min-height:44px;display:inline-flex;align-items:center}
+}
+html[dir="ltr"] .portrait img{transform:scaleX(-1)}
+.hero-kicker{color:var(--gold2);font-size:12.5px;letter-spacing:.005em;margin-top:14px;line-height:1.7;font-weight:600}
+@media (min-width:901px){.hero-kicker{white-space:nowrap}}
+html[lang="en"] h1 em{font-size:.8em;letter-spacing:-.015em;white-space:nowrap}
+@media (max-width:520px){html[lang="en"] h1 em{white-space:normal}}
 </style>
 </head>
 <body>
@@ -388,6 +397,7 @@ html[dir="rtl"] .wordmark{transform:translate(50%,-50%) rotate(1.4deg)}
           <span data-en="Cairo, Egypt">القاهرة، مصر</span>
         </div>
         <h1 class="i18n-html" data-en-html="Ahmed Araby<br><em>Digital services provider</em>">أحمد عربي<br><em>مقدم خدمات رقمية</em></h1>
+        <p class="hero-kicker" data-en="Product video ads for stores that sell online · from $85 · 48-hour delivery">إعلانات فيديو للمنتجات اللي بتتبيع أونلاين · من ٨٥ دولار · تسليم ٤٨ ساعة</p>
         <p data-en="Ads and video, animation, social media management and AI content. From idea to delivery, handed to you ready to publish on any platform.">إعلانات وفيديو، أنيميشن، إدارة سوشيال، ومحتوى بالـAI. من الفكرة للتنفيذ، وبسلّمك إياه جاهز للنشر على كل منصة.</p>
         <div class="divider"><span class="lat">AL ARABY STUDIO</span></div>
         <div class="hero-actions">
@@ -408,7 +418,7 @@ html[dir="rtl"] .wordmark{transform:translate(50%,-50%) rotate(1.4deg)}
         <svg class="prop prop-reel" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="34"/><circle cx="50" cy="50" r="7"/><circle cx="50" cy="24" r="7"/><circle cx="72" cy="38" r="7"/><circle cx="72" cy="62" r="7"/><circle cx="50" cy="76" r="7"/><circle cx="28" cy="62" r="7"/><circle cx="28" cy="38" r="7"/></svg>
         <svg class="prop prop-lamp" viewBox="0 0 120 140" aria-hidden="true"><path d="M38 18h44l12 36H26z"/><circle cx="60" cy="34" r="13" class="fill"/><path d="M60 54v44M60 98l-20 34M60 98l20 34M60 98v34M36 132h48"/></svg>
         <figure class="portrait">
-          <img src="assets/ahmed-hero.png" alt="أحمد عربي" width="760" height="950">
+          <img src="assets/ahmed-hero-760.webp" srcset="assets/ahmed-hero-400.webp 400w, assets/ahmed-hero-760.webp 760w" sizes="(max-width:900px) 92vw, 550px" width="760" height="950" alt="أحمد عربي" decoding="async">
           <figcaption>AHMED ARABY</figcaption>
         </figure>
       </div>
