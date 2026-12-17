@@ -546,9 +546,9 @@ header{top:30px}
 .ba-head{display:flex;align-items:flex-end;justify-content:space-between;gap:22px;margin-bottom:16px;flex-wrap:wrap}
 .ba-head h3{margin:6px 0 0;font-size:clamp(18px,2vw,25px)}
 .ba-head p{margin:0;color:var(--dim);font-size:13.5px;max-width:44ch;line-height:1.8}
-.ba-stage{position:relative;aspect-ratio:1080/1400;max-width:620px;margin:0 auto;overflow:hidden;border:1px solid var(--line);
+.ba-stage{position:relative;aspect-ratio:1080/924;max-width:620px;margin:0 auto;overflow:hidden;border:1px solid var(--line);
   border-radius:calc(var(--radius) + 4px);background:#0a0a0c;cursor:ew-resize;touch-action:pan-y;
-  --p:35%;box-shadow:var(--shadow);isolation:isolate}
+  --p:45%;box-shadow:var(--shadow);isolation:isolate}
 .ba-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;
   user-select:none;-webkit-user-drag:none;pointer-events:none}
 .ba-raw-wrap{position:absolute;inset:0;clip-path:inset(0 calc(100% - var(--p)) 0 0)}
@@ -759,7 +759,7 @@ header{top:30px}
           </div>
           <span class="ba-tag ba-tag-raw" data-en="Store photo">صورة المتجر</span>
           <span class="ba-tag ba-tag-final" data-en="Finished ad">الإعلان النهائي</span>
-          <div class="ba-handle" id="baHandle" role="slider" tabindex="0" aria-label="اسحب للمقارنة" aria-valuemin="0" aria-valuemax="100" aria-valuenow="35">
+          <div class="ba-handle" id="baHandle" role="slider" tabindex="0" aria-label="اسحب للمقارنة" aria-valuemin="0" aria-valuemax="100" aria-valuenow="45">
             <span class="ba-grip" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M9 6 4 12l5 6M15 6l5 6-5 6"/></svg></span>
           </div>
         </div>
@@ -1513,7 +1513,7 @@ header{top:30px}
   const ba = document.getElementById('baStage');
   const baHandle = document.getElementById('baHandle');
   if (ba && baHandle) {
-    let p = 35, dragging = false;
+    let p = 45, dragging = false;
     const set = (v) => {
       p = Math.min(98, Math.max(2, v));
       ba.style.setProperty('--p', p.toFixed(2) + '%');
@@ -1538,7 +1538,7 @@ header{top:30px}
       else if (e.key === 'Home') { set(2); e.preventDefault(); }
       else if (e.key === 'End') { set(98); e.preventDefault(); }
     });
-    set(35);
+    set(45);
 
     /* one-time hint: the line moves 35% -> 28% -> 35% the first time the block is seen */
     const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -1547,7 +1547,7 @@ header{top:30px}
       const hint = () => {
         if (hinted) return;
         hinted = true;
-        const t0 = performance.now(), dur = 1500, from = 35, to = 28;
+        const t0 = performance.now(), dur = 1500, from = 45, to = 38;
         const step = () => {
           if (dragging) return;
           const k = Math.min(1, (performance.now() - t0) / dur);
