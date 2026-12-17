@@ -75,6 +75,18 @@ section{padding:74px 0;border-top:1px solid rgba(255,255,255,.07)}
 .btn.ghost{background:transparent;color:var(--gold);border:1px solid var(--line)}
 .copy{margin-top:44px;padding-top:22px;border-top:1px solid rgba(255,255,255,.07);display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;color:var(--dim);font-size:12px}
 
+
+/* steps */
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.step{border:1px solid rgba(255,255,255,.08);padding:26px 24px 28px;background:#0e0e0c}
+.step .n{color:var(--gold);font-size:12px;letter-spacing:.18em}
+.step h3{margin:12px 0 6px;font-size:19px;font-weight:700}
+.step p{margin:0;color:var(--dim);font-size:14px}
+/* socials */
+.socials{margin-top:26px;display:flex;gap:22px;flex-wrap:wrap;font-size:13px}
+.socials a{color:var(--dim);border-bottom:1px solid rgba(217,164,65,.25);padding-bottom:2px}
+.socials a:hover{color:var(--gold)}
+@media(max-width:860px){.steps{grid-template-columns:1fr}}
 @media(max-width:860px){
  .hero{grid-template-columns:1fr;gap:38px;padding:56px 0 52px}
  .shot{max-width:320px;min-height:0;aspect-ratio:4/5;margin-inline:auto;margin-top:6px}
@@ -145,7 +157,7 @@ section{padding:74px 0;border-top:1px solid rgba(255,255,255,.07)}
 
 
 <section id="trading"><div class="wrap">
-  <div class="shead"><div><div class="label">ALSO</div><h2>برضه بشتغل على التداول</h2></div><p>مش شغلانة تانية بعيدة، دي حاجة تانية بعرف أعملها.</p></div>
+  <div class="shead"><div><div class="label">TRADING</div><h2>التداول وإدارة المحافظ</h2></div><p>شغل تاني بشتغله باحتراف، بنفس الانضباط.</p></div>
   <div class="trade">
     <div>
       <div class="chips">
@@ -154,13 +166,23 @@ section{padding:74px 0;border-top:1px solid rgba(255,255,255,.07)}
         <div class="chip">OKX</div>
         <div class="chip">Bybit</div>
       </div>
-      <p class="note">اتعلمت بالممارسة وبفلوسي، من غير كورسات ولا شهادات.</p>
+      <p class="note">عملات رقمية وفوركس، بخطة مكتوبة لكل حساب قبل أي صفقة.</p>
     </div>
     <ul>
-      <li><b>01</b><span>إدارة حسابات في العملات الرقمية والفوركس</span></li>
-      <li><b>02</b><span>حساباتي الشخصية وحسابات عملاء</span></li>
-      <li><b>03</b><span>تحليل السوق، تنفيذ الصفقات، ومتابعة رأس المال والمخاطر</span></li>
+      <li><b>01</b><span>تحليل السوق وقراءة الاتجاه قبل الدخول، مش بعده</span></li>
+      <li><b>02</b><span>خطة تداول لكل حساب: حجم المركز، وقف الخسارة، وأهداف واضحة</span></li>
+      <li><b>03</b><span>إدارة المخاطر ورأس المال، ومتابعة يومية للنتائج</span></li>
+      <li><b>04</b><span>إدارة محافظ وحسابات في العملات الرقمية والفوركس</span></li>
     </ul>
+  </div>
+</div></section>
+
+<section id="how"><div class="wrap">
+  <div class="shead"><div><div class="label">HOW IT WORKS</div><h2>إزاي بنشتغل</h2></div><p>من غير اجتماعات ولا لف ودوران.</p></div>
+  <div class="steps">
+    <div class="step"><div class="n">01</div><h3>تبعت الفكرة</h3><p>صورة المنتج أو الخدمة، والجمهور اللي بتبيعهوله.</p></div>
+    <div class="step"><div class="n">02</div><h3>أرد عليك في ساعة</h3><p>بالزاوية والخطة والسعر النهائي، مكتوبين.</p></div>
+    <div class="step"><div class="n">03</div><h3>تسليم في ٤٨ ساعة</h3><p>جاهز للنشر، مع مراجعتين ضمن السعر.</p></div>
   </div>
 </div></section>
 
@@ -181,6 +203,13 @@ section{padding:74px 0;border-top:1px solid rgba(255,255,255,.07)}
   <div class="btns">
     <a class="btn" href="https://wa.me/201558499703">واتساب</a>
     <a class="btn ghost" href="mailto:arbe8779@gmail.com">إيميل</a>
+  </div>
+  <div class="socials">
+    <a href="https://www.youtube.com/@ahmedarbe7179" target="_blank" rel="noopener">يوتيوب</a>
+    <a href="https://t.me/biznes_ai_ar" target="_blank" rel="noopener">تيليجرام</a>
+    <a href="https://www.instagram.com/lo2t.aa/" target="_blank" rel="noopener">إنستجرام</a>
+    <a href="https://www.tiktok.com/@ahmed.arbe82" target="_blank" rel="noopener">تيك توك</a>
+    <a href="tel:+201025514385" dir="ltr">01025514385</a>
   </div>
   <div class="copy"><div>© 2026 أحمد عربي · شغل فردي</div><div>القاهرة، مصر</div></div>
 </div>
