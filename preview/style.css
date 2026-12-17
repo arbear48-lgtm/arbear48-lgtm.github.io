@@ -34,7 +34,7 @@ section{padding:78px 0}.section-head{text-align:center;margin-bottom:38px}.eyebr
 /* mobile nav: hamburger, no horizontal scroll */
 .nav-toggle{display:none}
 .burger{display:none;width:42px;height:36px;border:1px solid var(--gold);border-radius:9px;cursor:pointer;place-content:center;gap:5px;padding:0 10px}
-.burger span{display:block;height:2px;background:var(--gold2);border-radius:2px}
+.burger span{display:block;width:20px;height:2px;background:var(--gold2);border-radius:2px}
 @media(max-width:850px){
   .nav{position:relative}
   .burger{display:grid;margin-inline-start:auto}
