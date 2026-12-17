@@ -79,8 +79,8 @@ header{position:sticky;top:0;z-index:40;background:color-mix(in srgb,var(--bg) 8
 .hero::before{content:"";position:absolute;inset-inline-end:-10%;top:-30%;width:70%;height:150%;background:radial-gradient(closest-side,rgba(201,162,39,.13),transparent 70%);pointer-events:none}
 .hero-grid{display:grid;grid-template-columns:1.02fr .98fr;gap:clamp(24px,4vw,58px);align-items:center;position:relative}
 .hero-copy{min-width:0}
-.hero-tag{display:flex;align-items:center;gap:14px;color:var(--dim);font-size:12px}
-.hero-tag .lat{color:var(--gold);font-size:12px}
+.hero-tag{display:flex;align-items:center;gap:14px;color:#b8b0a1;font-size:13.5px;font-weight:500}
+.hero-tag .lat{color:var(--gold);font-size:13px;font-weight:400}
 .hero-tag .ln{flex:1;height:1px;background:var(--line)}
 .hero h1{font-size:clamp(30px,4.4vw,58px);line-height:1.5;margin:16px 0 0;padding-block:.1em}
 .hero h1 em{font-style:normal;background:linear-gradient(180deg,var(--gold2),var(--gold));-webkit-background-clip:text;background-clip:text;color:transparent}
@@ -159,20 +159,25 @@ section{padding-block:clamp(38px,5vw,72px)}
 
 
 /* ---------- mobile menu + readable body ---------- */
-.burger{display:none;background:none;border:1px solid var(--line);border-radius:10px;width:44px;height:44px;cursor:pointer;place-items:center;gap:4px;padding:0}
-.burger span{display:block;width:18px;height:1.6px;background:var(--ink);transition:.25s}
-header.menu-open .burger{background:var(--panel2);border-color:var(--line2);position:relative;z-index:130}
-header.menu-open .burger span:nth-child(1){transform:translateY(5.6px) rotate(45deg)}
+.nav-links .panel-lang{display:none}
+.burger{display:none;position:relative;background:none;border:1px solid var(--line);border-radius:10px;width:44px;height:44px;cursor:pointer;padding:0}
+.burger span{position:absolute;inset-inline:13px;top:50%;margin-top:-.8px;height:1.6px;background:var(--ink);border-radius:2px;transition:transform .25s,opacity .2s}
+.burger span:nth-child(1){transform:translateY(-6px)}
+.burger span:nth-child(3){transform:translateY(6px)}
+header.menu-open .burger{background:var(--panel2);border-color:var(--line2);z-index:130}
+header.menu-open .burger span:nth-child(1){transform:rotate(45deg)}
 header.menu-open .burger span:nth-child(2){opacity:0}
-header.menu-open .burger span:nth-child(3){transform:translateY(-5.6px) rotate(-45deg)}
+header.menu-open .burger span:nth-child(3){transform:rotate(-45deg)}
 @media (max-width:760px){
-  .burger{display:grid}
+  .burger{display:block}
   header{position:relative}
   .nav-links{display:none}
   header.menu-open .nav-links{display:flex;position:absolute;top:100%;inset-inline:0;flex-direction:column;align-items:stretch;gap:0;margin:0;background:var(--panel);border-block:1px solid var(--line);padding:8px 18px 14px;z-index:120;box-shadow:0 24px 40px rgba(0,0,0,.55)}
   .nav-links a{display:flex;align-items:center;min-height:46px;font-size:16px;padding:0;border-bottom:1px solid var(--line)}
   .nav-links a:last-child{border-bottom:0}
   .nav-links a::after{display:none}
+  .wrap{width:calc(100% - 40px)}
+  header.menu-open .nav-links .panel-lang{display:flex;justify-content:center;gap:8px;padding-top:14px;align-self:center}
   p,li,.svc small,.row p,.piece em,.case-sub,.note,.win-lead,.win-list li,.proc b{font-size:16px!important;line-height:1.8}
   .svc b,.piece b,.row h3,.card .cap b{font-size:16px}
   .hero-kicker{font-size:14px!important}
@@ -181,8 +186,22 @@ header.menu-open .burger span:nth-child(3){transform:translateY(-5.6px) rotate(-
 
 /* ---------- services ---------- */
 .svc{display:grid;grid-template-columns:repeat(12,1fr);gap:14px}
-.svc .item{grid-column:span 3}
-.svc .item:nth-child(5),.svc .item:nth-child(6),.svc .item:nth-child(7){grid-column:span 4}
+.svc .item{grid-column:span 4}
+.svc-main{display:grid}
+.svc-main .item{position:relative;display:grid;grid-template-columns:auto 1fr;gap:4px 18px;align-items:center;text-align:start;width:100%;cursor:pointer;font:inherit;color:inherit;border:1px solid var(--line2);border-radius:18px;padding:24px 22px;background:linear-gradient(180deg,var(--panel2),var(--panel));box-shadow:var(--shadow);transition:.25s;-webkit-tap-highlight-color:transparent}
+.svc-main .item:hover{border-color:var(--gold);transform:translateY(-3px)}
+.svc-main .item:focus-visible{outline:2px solid var(--gold2);outline-offset:3px}
+.svc-main .ic{grid-row:span 3;width:48px;height:48px;margin:0;color:var(--gold);stroke-width:1.4;fill:none;stroke:currentColor}
+.svc-main b{display:block;font-size:19px;font-weight:600;line-height:1.4}
+.svc-main span{display:block;margin-top:4px;font-size:14px;color:var(--gold2)}
+.svc-main small{display:block;margin-top:6px;color:var(--dim);font-size:13px;line-height:1.7;font-weight:300}
+.svc-badge{grid-column:1/-1;justify-self:start;margin-bottom:8px;font-size:10px;letter-spacing:.14em;color:var(--gold2);border:1px solid var(--line2);border-radius:999px;padding:3px 10px;background:rgba(201,162,39,.1)}
+.svc-main .item{padding-inline-end:92px}
+.svc-main .go{position:absolute;inset-inline-end:24px;top:50%;transform:translateY(-50%);width:40px;height:40px;border:1px solid var(--line2);border-radius:50%;display:grid;place-items:center;color:var(--gold2);opacity:1;background:rgba(201,162,39,.07)}
+.svc-main .item:hover .go{background:rgba(201,162,39,.16);color:var(--gold)}
+.svc-main .go svg{width:18px;height:18px}
+.svc-sub{display:flex;align-items:center;gap:14px;margin:26px 0 16px;font-family:Marcellus,Georgia,serif;font-weight:400;font-size:12px;letter-spacing:.2em;color:var(--dim);text-transform:uppercase}
+.svc-sub::after{content:"";flex:1;height:1px;background:var(--line)}
 .svc .item{border:1px solid var(--line);border-radius:14px;background:var(--panel);padding:18px 14px;text-align:center;transition:.25s;min-width:0}
 .svc .item:hover{border-color:var(--line2);background:var(--panel2)}
 .svc .ic{width:34px;height:34px;margin:0 auto 10px;color:var(--gold);stroke-width:1.5;fill:none;stroke:currentColor}
@@ -237,16 +256,24 @@ footer{border-top:1px solid var(--line);background:linear-gradient(180deg,var(--
   .hero p{max-width:none}
 }
 @media (max-width:760px){
-  .nav{height:66px;gap:12px}
+  .nav{height:66px;gap:10px}
   .nav-links{display:none}
+  .nav-tools{gap:8px}
+  .nav-tools>.lang{display:none}
   .nav-tools .btn span{display:none}
   .nav-tools .btn{padding:9px 13px}
   .brand b{font-size:11px;letter-spacing:.2em}
   .brand i{font-size:8px}
   .steps{grid-template-columns:1fr}
   .svc{grid-template-columns:repeat(2,1fr)}
-  .svc .item,.svc .item:nth-child(5),.svc .item:nth-child(6),.svc .item:nth-child(7){grid-column:span 1}
-  .svc .item:last-child{grid-column:1/-1;justify-self:center;width:calc(50% - 7px)}
+  .svc .item{grid-column:span 1}
+  .svc-main .item{padding:20px 18px;gap:4px 14px}
+  .svc-main .item{padding-inline-end:18px}
+  .svc-main .ic{width:38px;height:38px}
+  .svc-main b{font-size:17px}
+  .svc-main .go{position:absolute;top:14px;inset-inline-end:14px;transform:none;width:22px;height:22px;border:0;background:none;opacity:.6}
+  .svc-main .go svg{width:14px;height:14px}
+  .svc-badge{margin-bottom:6px}
   .sec-head{flex-direction:column;align-items:flex-start;gap:8px}
   .row{grid-template-columns:auto 1fr;gap:12px}
   .row .pr{grid-column:2;justify-self:start}
@@ -422,6 +449,10 @@ html[lang="en"] h1 em{font-size:.8em;letter-spacing:-.015em;white-space:nowrap}
       <a href="#services" data-en="Services">الخدمات</a>
       <a href="#prices" data-en="Pricing">الأسعار</a>
       <a href="#contact" data-en="Contact">تواصل معي</a>
+      <div class="lang panel-lang" role="group" aria-label="Language">
+        <button type="button" data-lang="en">EN</button>
+        <button type="button" data-lang="ar" aria-pressed="true">AR</button>
+      </div>
     </nav>
     <div class="nav-tools">
       <div class="lang" role="group" aria-label="Language">
@@ -605,13 +636,17 @@ html[lang="en"] h1 em{font-size:.8em;letter-spacing:-.015em;white-space:nowrap}
         </div>
         <p data-en="Not seven separate services. One system that works together.">مش كل خدمة لوحدها، دي منظومة واحدة بتشتغل مع بعضها.</p>
       </div>
-      <div class="svc">
+      <div class="svc-main">
         <button class="item" type="button" data-svc="ads">
+          <span class="svc-badge" data-en="Main service">الخدمة الأساسية</span>
           <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="3"/><path d="M10 9.5v5l4.5-2.5z"/></svg>
-          <b data-en="Product ad">إعلان منتج</b>
+          <b data-en="Product ad video">فيديو إعلان منتج</b>
           <span data-en="from $85">من ٨٥$</span>
           <small data-en="10 to 30 seconds, ready for reels and TikTok.">فيديو ١٠–٣٠ ثانية، جاهز للريلز والتيك توك.</small>
         </button>
+      </div>
+      <h3 class="svc-sub"><span data-en="Other services">خدمات تانية</span></h3>
+      <div class="svc">
         <button class="item" type="button" data-svc="explainer">
           <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18v12H3z"/><path d="M7 10h6M7 14h10"/></svg>
           <b data-en="Product or service explainer">شرح منتج أو خدمة</b>
@@ -1028,7 +1063,7 @@ html[lang="en"] h1 em{font-size:.8em;letter-spacing:-.015em;white-space:nowrap}
   document.addEventListener('keydown',function(e){ if(e.key==='Escape' && openKey) closeWin(); });
 
   /* ---------- wire service cards ---------- */
-  [].slice.call(document.querySelectorAll('.svc .item')).forEach(function(el){
+  [].slice.call(document.querySelectorAll('.svc .item,.svc-main .item')).forEach(function(el){
     el.addEventListener('click',function(){ openWin(el.dataset.svc); });
     el.addEventListener('keydown',function(e){ if(e.key==='Enter'||e.key===' '){ e.preventDefault(); openWin(el.dataset.svc); } });
     if(!el.querySelector('.go')){
@@ -1138,6 +1173,16 @@ html[lang="en"] h1 em{font-size:.8em;letter-spacing:-.015em;white-space:nowrap}
   n.addEventListener('click',function(e){ if(e.target.tagName==='A') close(); });
   document.addEventListener('keydown',function(e){ if(e.key==='Escape') close(); });
   document.addEventListener('click',function(e){ if(h.classList.contains('menu-open') && !h.contains(e.target)) close(); });
+})();
+</script>
+<script>
+/* nudgeAutoplay: keep muted loops running where the browser blocks declarative autoplay */
+(function(){
+  var vids=[].slice.call(document.querySelectorAll('video[autoplay]'));
+  function go(){ vids.forEach(function(v){ v.muted=true; var p=v.play(); if(p&&p.catch)p.catch(function(){}); }); }
+  go(); window.addEventListener('load',go);
+  document.addEventListener('visibilitychange',function(){ if(!document.hidden) go(); });
+  document.addEventListener('click',go,{once:true});
 })();
 </script>
 </body>
