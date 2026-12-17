@@ -191,11 +191,13 @@ header.menu-open .burger span:nth-child(3){transform:rotate(-45deg)}
 .svc-main .item{position:relative;display:grid;grid-template-columns:auto 1fr;gap:4px 18px;align-items:center;text-align:start;width:100%;cursor:pointer;font:inherit;color:inherit;border:1px solid var(--line2);border-radius:18px;padding:24px 22px;background:linear-gradient(180deg,var(--panel2),var(--panel));box-shadow:var(--shadow);transition:.25s;-webkit-tap-highlight-color:transparent}
 .svc-main .item:hover{border-color:var(--gold);transform:translateY(-3px)}
 .svc-main .item:focus-visible{outline:2px solid var(--gold2);outline-offset:3px}
-.svc-main .ic{grid-row:span 3;width:48px;height:48px;margin:0;color:var(--gold);stroke-width:1.4;fill:none;stroke:currentColor}
+.svc-main .ic{grid-row:2/span 4;grid-column:1;width:48px;height:48px;margin:0;color:var(--gold);stroke-width:1.4;fill:none;stroke:currentColor}
+.svc-main b,.svc-main span,.svc-main small{grid-column:2}
 .svc-main b{display:block;font-size:19px;font-weight:600;line-height:1.4}
 .svc-main span{display:block;margin-top:4px;font-size:14px;color:var(--gold2)}
 .svc-main small{display:block;margin-top:6px;color:var(--dim);font-size:13px;line-height:1.7;font-weight:300}
-.svc-badge{grid-column:1/-1;justify-self:start;margin-bottom:8px;font-size:10px;letter-spacing:.14em;color:var(--gold2);border:1px solid var(--line2);border-radius:999px;padding:3px 10px;background:rgba(201,162,39,.1)}
+.svc-main .svc-inc{color:#cfc8ba;margin-top:10px;font-size:13px;max-width:62ch}
+.svc-badge{grid-column:1/-1;grid-row:1;justify-self:start;margin-bottom:8px;font-size:10px;letter-spacing:.14em;color:var(--gold2);border:1px solid var(--line2);border-radius:999px;padding:3px 10px;background:rgba(201,162,39,.1)}
 .svc-main .item{padding-inline-end:92px}
 .svc-main .go{position:absolute;inset-inline-end:24px;top:50%;transform:translateY(-50%);width:40px;height:40px;border:1px solid var(--line2);border-radius:50%;display:grid;place-items:center;color:var(--gold2);opacity:1;background:rgba(201,162,39,.07)}
 .svc-main .item:hover .go{background:rgba(201,162,39,.16);color:var(--gold)}
@@ -643,6 +645,7 @@ html[lang="en"] h1 em{font-size:.8em;letter-spacing:-.015em;white-space:nowrap}
           <b data-en="Product ad video">فيديو إعلان منتج</b>
           <span data-en="from $85">من ٨٥$</span>
           <small data-en="10 to 30 seconds, ready for reels and TikTok.">فيديو ١٠–٣٠ ثانية، جاهز للريلز والتيك توك.</small>
+          <small class="svc-inc" data-en="The price includes script, shoot or generate, edit, sound, captions and two revisions.">السعر شامل السكريبت، التصوير أو التوليد، المونتاج، الصوت، الكابشن، ومراجعتين.</small>
         </button>
       </div>
       <h3 class="svc-sub"><span data-en="Other services">خدمات تانية</span></h3>
