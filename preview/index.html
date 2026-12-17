@@ -488,8 +488,109 @@ img,video { max-width:100%; }
   }
 }
 </style>
+<style id="ARABY-V5">
+/* ---------- v5: the page is the ad ---------- */
+.hero-grid{perspective:1200px}
+.hero-copy,.stage{backface-visibility:hidden}
+.portrait{will-change:transform;transform-origin:50% 50%}
+
+/* timecode bar */
+body{padding-top:30px}
+header{top:30px}
+.tc-hud{position:fixed;top:0;left:0;right:0;height:30px;z-index:60;display:flex;align-items:center;gap:12px;
+  padding:0 clamp(14px,3vw,26px);background:rgba(7,7,7,.94);border-bottom:1px solid rgba(214,173,85,.18);
+  backdrop-filter:blur(10px);font-family:Marcellus,Georgia,serif;letter-spacing:.16em;font-size:10.5px;
+  color:var(--gold2);direction:ltr}
+.tc-hud .tc-line{flex:1;height:1px;background:rgba(214,173,85,.2);position:relative;overflow:hidden}
+.tc-hud .tc-line i{position:absolute;inset:0;background:linear-gradient(90deg,var(--gold),#f0d79a);transform-origin:left center;transform:scaleX(0)}
+.tc-hud .tc-rec{display:inline-flex;align-items:center;gap:6px;color:#e05a5a;font-size:9px;letter-spacing:.18em}
+.tc-hud .tc-rec b{width:6px;height:6px;border-radius:50%;background:#e05a5a;animation:tcblink 1.6s steps(1) infinite}
+@keyframes tcblink{0%,60%{opacity:1}61%,100%{opacity:.15}}
+.tc-hud .tc-total{color:rgba(214,173,85,.55)}
+@media (max-width:600px){body{padding-top:26px}header{top:26px}.tc-hud{height:26px;font-size:9.5px;gap:8px}}
+
+/* scene numbers */
+.sc{display:block;font-family:Marcellus,Georgia,serif;font-size:10px;letter-spacing:.3em;color:rgba(214,173,85,.72);margin-bottom:7px}
+
+/* depth reveals: sections come in like a camera move */
+[data-reveal]{opacity:0;transform:translate3d(0,38px,0) scale(.986);filter:blur(7px);
+  transition:opacity .95s cubic-bezier(.2,.7,.3,1),transform 1s cubic-bezier(.2,.7,.3,1),filter .95s ease}
+[data-reveal].in{opacity:1;transform:none;filter:none}
+@media (max-width:900px){
+  [data-reveal]{transform:translate3d(0,24px,0) scale(1);filter:none}
+}
+
+/* hook: the first seconds of the page */
+@media (prefers-reduced-motion:no-preference){
+  .hero-copy>*{opacity:0;animation:heroIn .95s cubic-bezier(.2,.75,.25,1) both}
+  .hero-copy>*:nth-child(1){animation-delay:.08s}
+  .hero-copy>*:nth-child(2){animation-delay:.20s}
+  .hero-copy>*:nth-child(3){animation-delay:.46s}
+  .hero-copy>*:nth-child(4){animation-delay:.60s}
+  .hero-copy>*:nth-child(5){animation-delay:.74s}
+  .hero-copy>*:nth-child(6){animation-delay:.88s}
+  .hero h1{clip-path:inset(0 0 105% 0);animation:titleIn 1.15s cubic-bezier(.16,.8,.24,1) .16s both}
+  .hero h1 em{animation:emIn 1.2s cubic-bezier(.16,.8,.24,1) .5s both}
+  .stage{clip-path:inset(0 0 100% 0);animation:stageIn 1.45s cubic-bezier(.16,.8,.24,1) .1s both}
+  .stage::after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 35%,rgba(240,215,154,.22) 50%,transparent 65%);
+    transform:translateX(-120%);animation:sweep 1.7s ease .9s both;pointer-events:none;z-index:4}
+}
+@keyframes heroIn{from{opacity:0;transform:translate3d(0,22px,0)}to{opacity:1;transform:none}}
+@keyframes titleIn{from{clip-path:inset(0 0 105% 0);opacity:0}to{clip-path:inset(0 0 -5% 0);opacity:1}}
+@keyframes emIn{from{opacity:0;filter:blur(9px);letter-spacing:.04em}to{opacity:1;filter:blur(0);letter-spacing:normal}}
+@keyframes stageIn{from{clip-path:inset(0 0 100% 0)}to{clip-path:inset(0 0 0 0)}}
+@keyframes sweep{from{transform:translateX(-120%)}to{transform:translateX(120%)}}
+
+/* before / after */
+.ba{margin-top:clamp(26px,3.4vw,46px)}
+.ba-head{display:flex;align-items:flex-end;justify-content:space-between;gap:22px;margin-bottom:16px;flex-wrap:wrap}
+.ba-head h3{margin:6px 0 0;font-size:clamp(18px,2vw,25px)}
+.ba-head p{margin:0;color:var(--dim);font-size:13.5px;max-width:44ch;line-height:1.8}
+.ba-stage{position:relative;aspect-ratio:16/9;overflow:hidden;border:1px solid var(--line);
+  border-radius:calc(var(--radius) + 4px);background:#0a0a0c;cursor:ew-resize;touch-action:pan-y;
+  --p:50%;box-shadow:var(--shadow);isolation:isolate}
+.ba-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;
+  user-select:none;-webkit-user-drag:none;pointer-events:none}
+.ba-raw-wrap{position:absolute;inset:0;clip-path:inset(0 calc(100% - var(--p)) 0 0)}
+.ba-handle{position:absolute;top:0;bottom:0;left:var(--p);width:2px;margin-left:-1px;z-index:3;
+  background:linear-gradient(180deg,rgba(214,173,85,0),var(--gold) 18%,var(--gold) 82%,rgba(214,173,85,0))}
+.ba-handle:focus-visible{outline:none}
+.ba-handle:focus-visible .ba-grip{outline:2px solid var(--gold);outline-offset:4px}
+.ba-grip{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:46px;height:46px;border-radius:50%;
+  border:1px solid rgba(214,173,85,.8);background:rgba(8,8,10,.75);backdrop-filter:blur(6px);display:grid;place-items:center;
+  color:var(--gold2);box-shadow:0 8px 24px rgba(0,0,0,.55)}
+.ba-tag{position:absolute;bottom:12px;font-size:10.5px;letter-spacing:.16em;padding:4px 10px;border-radius:999px;
+  border:1px solid rgba(214,173,85,.32);background:rgba(6,6,8,.62);color:var(--gold2);z-index:2}
+.ba-tag-raw{left:12px}
+.ba-tag-final{right:12px}
+@media (max-width:600px){.ba-stage{aspect-ratio:4/3}.ba-grip{width:40px;height:40px}.ba-tag{bottom:9px;font-size:9.5px}}
+
+/* the one 3D element */
+.araby3d-wrap{position:absolute;left:18px;bottom:18px;width:clamp(120px,11vw,168px);aspect-ratio:1;z-index:4;
+  pointer-events:none;display:none}
+.araby3d-wrap.on{display:block}
+.araby3d-wrap::before{content:"";position:absolute;inset:-22%;border-radius:50%;
+  background:radial-gradient(closest-side,rgba(214,173,85,.22),transparent 72%);filter:blur(6px)}
+.araby3d-wrap canvas{position:relative;width:100%!important;height:100%!important;display:block}
+.araby-v5-tilt{transform-style:preserve-3d}
+
+@media (prefers-reduced-motion:reduce){
+  .hero-copy,.stage,.portrait,.stage::after{transform:none!important;animation:none!important;clip-path:none!important}
+  .hero-copy>*,.hero h1,.hero h1 em{opacity:1!important;animation:none!important;clip-path:none!important;filter:none!important}
+  [data-reveal]{opacity:1!important;transform:none!important;filter:none!important;transition:none!important}
+  .araby3d-wrap{display:none!important}
+  .tc-hud .tc-rec b{animation:none!important}
+}
+</style>
 </head>
 <body>
+<div class="tc-hud" aria-hidden="true">
+  <span class="tc-rec"><b></b>REC</span>
+  <span class="tc-now" id="tcNow">00:00</span>
+  <span class="tc-line"><i id="tcFill"></i></span>
+  <span class="tc-total">00:48</span>
+</div>
+
 
 <header>
   <div class="wrap nav">
@@ -596,6 +697,7 @@ img,video { max-width:100%; }
     <div class="wrap">
       <div class="sec-head">
         <div>
+          <span class="sc">SC 01</span>
           <div class="eyebrow">Showreel</div>
           <h2 data-en="Work, not talk about work">شغل، مش كلام عن الشغل</h2>
         </div>
@@ -641,6 +743,27 @@ img,video { max-width:100%; }
           </div>
         </div>
       </div>
+      <div class="ba" data-reveal>
+        <div class="ba-head">
+          <div>
+            <span class="sc">SC 01 · B</span>
+            <div class="eyebrow">Before / After</div>
+            <h3 data-en="The same frame, raw and finished">نفس الفريم، خام ونهائي</h3>
+          </div>
+          <p data-en="Drag the line: the raw frame on the left, the finished ad on the right.">اسحب الخط: الفريم الخام على الشمال، والإعلان النهائي على اليمين.</p>
+        </div>
+        <div class="ba-stage" id="baStage">
+          <img class="ba-img" src="assets/ba-after.jpg" alt="الإعلان النهائي" width="1080" height="608" loading="lazy" decoding="async">
+          <div class="ba-raw-wrap">
+            <img class="ba-img" src="assets/ba-before.jpg" alt="الفريم الخام" width="1080" height="608" loading="lazy" decoding="async">
+          </div>
+          <span class="ba-tag ba-tag-raw" data-en="Raw">خام</span>
+          <span class="ba-tag ba-tag-final" data-en="Final">نهائي</span>
+          <div class="ba-handle" id="baHandle" role="slider" tabindex="0" aria-label="اسحب للمقارنة" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50">
+            <span class="ba-grip" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M9 6 4 12l5 6M15 6l5 6-5 6"/></svg></span>
+          </div>
+        </div>
+      </div>
       <div class="pieces" data-reveal>
         <figure class="piece">
           <div class="piece-media">
@@ -683,6 +806,7 @@ img,video { max-width:100%; }
     <div class="wrap">
       <div class="sec-head">
         <div>
+          <span class="sc">SC 02</span>
           <div class="eyebrow">What I do</div>
           <h2 data-en="Seven services under one roof">سبع خدمات تحت سقف واحد</h2>
         </div>
@@ -744,6 +868,7 @@ img,video { max-width:100%; }
     <div class="wrap">
       <div class="sec-head">
         <div>
+          <span class="sc">SC 03</span>
           <div class="eyebrow">Pricing</div>
           <h2 data-en="Video prices">أسعار الفيديو</h2>
         </div>
@@ -775,6 +900,7 @@ img,video { max-width:100%; }
     <div class="wrap">
       <div class="sec-head">
         <div>
+          <span class="sc">SC 04</span>
           <div class="eyebrow">How it works</div>
           <h2 data-en="How we work">إزاي بنشتغل</h2>
         </div>
@@ -792,6 +918,7 @@ img,video { max-width:100%; }
     <div class="wrap">
       <div class="sec-head">
         <div>
+          <span class="sc">SC 05</span>
           <div class="eyebrow">Trading</div>
           <h2 data-en="Trading and portfolio management">التداول وإدارة المحافظ</h2>
         </div>
@@ -815,6 +942,7 @@ img,video { max-width:100%; }
   <div class="wrap">
     <div class="cta">
       <div>
+        <span class="sc">SC 06</span>
         <h2 data-en="Got work? Let's start.">عندك شغل وعايز تبدأ؟</h2>
         <p data-en="Send what you need and I reply with the plan and the price within the hour.">ابعتلي اللي محتاجه، وهرد عليك بالخطة والسعر خلال ساعة.</p>
       </div>
@@ -1267,5 +1395,221 @@ img,video { max-width:100%; }
   });
 })();
 </script>
+<script id="ARABY-V5-MOTION">
+(() => {
+  const mq = (q) => !!(window.matchMedia && window.matchMedia(q).matches);
+  const reduce = mq('(prefers-reduced-motion: reduce)');
+  const fine = mq('(hover: hover) and (pointer: fine)');
+  const wide = () => window.innerWidth > 900;
+
+  /* ---------- timecode bar ---------- */
+  const tcNow = document.getElementById('tcNow');
+  const tcFill = document.getElementById('tcFill');
+  const fmt = (s) => String(Math.floor(s / 60)).padStart(2, '0') + ':' + String(s % 60).padStart(2, '0');
+  const maxScroll = () => Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+  const paintHud = () => {
+    const p = Math.min(1, Math.max(0, (window.pageYOffset || 0) / maxScroll()));
+    if (tcNow) tcNow.textContent = fmt(Math.round(p * 48));
+    if (tcFill) tcFill.style.transform = 'scaleX(' + p.toFixed(4) + ')';
+  };
+  paintHud();
+
+  if (reduce) return;
+
+  /* ---------- hero: portrait and copy on different depths ---------- */
+  const hero = document.querySelector('.hero');
+  const copy = document.querySelector('.hero-copy');
+  const stage = document.querySelector('.stage');
+  const portrait = document.querySelector('.portrait');
+  let sy = window.pageYOffset || 0;
+  let tx = 0, ty = 0, cx = 0, cy = 0, raf = 0, onScreen = true;
+
+  const frame = () => {
+    raf = 0;
+    if (!onScreen || document.hidden) return;
+    cx += (tx - cx) * .1;
+    cy += (ty - cy) * .1;
+    const c = sy;
+    if (copy) copy.style.transform = 'translate3d(' + (cx * 7).toFixed(2) + 'px,' + (c * .045 + cy * 5).toFixed(2) + 'px,0)';
+    if (stage) stage.style.transform = 'translate3d(' + (cx * -11).toFixed(2) + 'px,' + (c * -.075 + cy * -7).toFixed(2) + 'px,0)';
+    if (portrait && fine) {
+      portrait.style.transform = 'perspective(1000px) rotateX(' + (cy * -3).toFixed(2) + 'deg) rotateY(' +
+        (cx * 3.4).toFixed(2) + 'deg) scale(1.035)';
+    }
+    if (Math.abs(tx - cx) > .002 || Math.abs(ty - cy) > .002) kick();
+  };
+  const kick = () => { if (!raf) raf = requestAnimationFrame(frame); };
+
+  if (hero && fine) {
+    hero.addEventListener('pointermove', (e) => {
+      tx = (e.clientX / window.innerWidth - .5) * 2;
+      ty = (e.clientY / window.innerHeight - .5) * 2;
+      kick();
+    }, { passive: true });
+    hero.addEventListener('pointerleave', () => { tx = 0; ty = 0; kick(); }, { passive: true });
+    if ('IntersectionObserver' in window) {
+      new IntersectionObserver((es) => { onScreen = es[0].isIntersecting; if (onScreen) kick(); }, { threshold: 0 })
+        .observe(hero);
+    }
+  }
+
+  /* ---------- scroll = camera ---------- */
+  const cams = wide() ? [].slice.call(document.querySelectorAll('section:not(.hero) > .wrap, footer > .wrap')) : [];
+  const cam = () => {
+    const vh = window.innerHeight;
+    cams.forEach((el) => {
+      const r = el.getBoundingClientRect();
+      if (r.bottom < -200 || r.top > vh + 200) return;
+      const p = Math.min(1, Math.max(0, (vh - r.top) / (vh * .92)));
+      const e = 1 - Math.pow(1 - p, 2);
+      el.style.transform = 'translate3d(0,' + ((1 - e) * 34).toFixed(2) + 'px,0) scale(' + (.972 + .028 * e).toFixed(4) + ')';
+    });
+  };
+
+  let ticking = false;
+  const onScroll = () => {
+    sy = window.pageYOffset || 0;
+    paintHud();
+    if (!ticking) {
+      ticking = true;
+      requestAnimationFrame(() => { ticking = false; cam(); });
+    }
+    kick();
+  };
+  window.addEventListener('scroll', onScroll, { passive: true });
+  window.addEventListener('resize', () => { cam(); paintHud(); }, { passive: true });
+  cam();
+  document.addEventListener('visibilitychange', () => { if (!document.hidden) { kick(); cam(); } });
+
+  /* ---------- cards: real tilt with a shadow that moves ---------- */
+  if (fine) {
+    const sel = '.card,.piece,.svc .item,.svc-main .item,.panel';
+    document.querySelectorAll(sel).forEach((el) => {
+      el.classList.add('araby-v5-tilt');
+      let f = 0;
+      el.addEventListener('pointermove', (e) => {
+        const r = el.getBoundingClientRect();
+        const x = (e.clientX - r.left) / r.width - .5;
+        const y = (e.clientY - r.top) / r.height - .5;
+        if (f) cancelAnimationFrame(f);
+        f = requestAnimationFrame(() => {
+          f = 0;
+          el.style.setProperty('transform', 'perspective(760px) rotateX(' + (-y * 6).toFixed(2) +
+            'deg) rotateY(' + (x * 7).toFixed(2) + 'deg) translateZ(6px)', 'important');
+          el.style.setProperty('box-shadow', (-x * 16).toFixed(1) + 'px ' + (18 - y * 14).toFixed(1) +
+            'px 44px rgba(0,0,0,.45), ' + (-x * 22).toFixed(1) + 'px ' + (-y * 22).toFixed(1) +
+            'px 26px rgba(214,173,85,.13)', 'important');
+        });
+      }, { passive: true });
+      el.addEventListener('pointerleave', () => {
+        if (f) cancelAnimationFrame(f);
+        el.style.removeProperty('transform');
+        el.style.removeProperty('box-shadow');
+      }, { passive: true });
+    });
+  }
+
+  /* ---------- before / after ---------- */
+  const ba = document.getElementById('baStage');
+  const baHandle = document.getElementById('baHandle');
+  if (ba && baHandle) {
+    let p = 50, dragging = false;
+    const set = (v) => {
+      p = Math.min(98, Math.max(2, v));
+      ba.style.setProperty('--p', p.toFixed(2) + '%');
+      baHandle.setAttribute('aria-valuenow', Math.round(p));
+    };
+    const fromEvent = (e) => {
+      const r = ba.getBoundingClientRect();
+      set(((e.clientX - r.left) / r.width) * 100);
+    };
+    ba.addEventListener('pointerdown', (e) => {
+      dragging = true;
+      try { ba.setPointerCapture(e.pointerId); } catch (err) {}
+      fromEvent(e);
+    });
+    ba.addEventListener('pointermove', (e) => { if (dragging) fromEvent(e); });
+    const stop = () => { dragging = false; };
+    ba.addEventListener('pointerup', stop);
+    ba.addEventListener('pointercancel', stop);
+    baHandle.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowLeft') { set(p - 4); e.preventDefault(); }
+      else if (e.key === 'ArrowRight') { set(p + 4); e.preventDefault(); }
+      else if (e.key === 'Home') { set(2); e.preventDefault(); }
+      else if (e.key === 'End') { set(98); e.preventDefault(); }
+    });
+    set(50);
+  }
+})();
+</script>
+
+<script id="ARABY-V5-3D" type="module">
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const fine = matchMedia('(hover: hover) and (pointer: fine)').matches;
+if (!reduce && fine && window.innerWidth >= 901) {
+  const host = document.querySelector('.hero-grid');
+  const hero = document.querySelector('.hero');
+  let wrap = null;
+  try {
+    const THREE = await import('https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.min.js');
+    if (host) {
+      wrap = document.createElement('div');
+      wrap.className = 'araby3d-wrap on';
+      wrap.setAttribute('aria-hidden', 'true');
+      host.appendChild(wrap);
+      const renderer = new THREE.WebGLRenderer({ alpha: true, antialias: true, powerPreference: 'low-power' });
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.5));
+      let s = Math.max(120, Math.round(wrap.getBoundingClientRect().width) || 200);
+      renderer.setSize(s, s, false);
+      wrap.appendChild(renderer.domElement);
+
+      const scene = new THREE.Scene();
+      const cam = new THREE.PerspectiveCamera(42, 1, .1, 50);
+      cam.position.set(0, 0, 3.6);
+      const geo = new THREE.IcosahedronGeometry(1, 0);
+      const g = new THREE.Group();
+      g.add(new THREE.LineSegments(new THREE.WireframeGeometry(geo),
+        new THREE.LineBasicMaterial({ color: 0xd6ad55, transparent: true, opacity: .8 })));
+      g.add(new THREE.Mesh(geo,
+        new THREE.MeshBasicMaterial({ color: 0xd6ad55, transparent: true, opacity: .07, side: THREE.DoubleSide })));
+      scene.add(g);
+
+      let mx = 0, my = 0, vx = 0, vy = 0, raf = 0, visible = true;
+      window.addEventListener('pointermove', (e) => {
+        mx = (e.clientX / window.innerWidth - .5) * 2;
+        my = (e.clientY / window.innerHeight - .5) * 2;
+      }, { passive: true });
+
+      const tick = () => {
+        raf = 0;
+        if (!visible || document.hidden) return;
+        vx += (mx - vx) * .05;
+        vy += (my - vy) * .05;
+        const t = performance.now() * .00018;
+        g.rotation.y = t + vx * .5;
+        g.rotation.x = .34 + Math.sin(t * 1.7) * .06 + vy * .3;
+        renderer.render(scene, cam);
+        raf = requestAnimationFrame(tick);
+      };
+      const start = () => { if (!raf) raf = requestAnimationFrame(tick); };
+      if ('IntersectionObserver' in window && hero) {
+        new IntersectionObserver((es) => {
+          visible = es[0].isIntersecting;
+          if (visible) start();
+        }, { threshold: 0 }).observe(hero);
+      }
+      document.addEventListener('visibilitychange', () => { if (!document.hidden) start(); });
+      window.addEventListener('resize', () => {
+        const n = Math.max(120, Math.round(wrap.getBoundingClientRect().width) || 200);
+        if (n !== s) { s = n; renderer.setSize(s, s, false); }
+      }, { passive: true });
+      start();
+    }
+  } catch (e) {
+    if (wrap) wrap.remove();
+  }
+}
+</script>
+
 </body>
 </html>
