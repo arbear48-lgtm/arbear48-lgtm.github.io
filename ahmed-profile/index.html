@@ -95,17 +95,17 @@ html[data-theme="light"] .hero p{color:#4c463c}
    linear-gradient(180deg,var(--panel2),var(--bg2));
    box-shadow:var(--shadow);overflow:hidden;isolation:isolate}
 .stage .grid-lines{position:absolute;inset:0;background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:44px 44px;opacity:.5;mask-image:radial-gradient(120% 80% at 60% 40%,#000,transparent 78%)}
-.portrait{position:absolute;inset-inline:auto;inset-inline-start:50%;top:50%;transform:translate(-50%,-50%) rotate(-1.6deg);width:min(54%,300px);margin:0;border:1px solid var(--line2);border-radius:12px;overflow:hidden;background:var(--panel);box-shadow:0 26px 60px rgba(0,0,0,.6)}
+.portrait{position:absolute;inset-inline:auto;inset-inline-start:50%;top:50%;transform:translate(-50%,-50%) rotate(-1.6deg);width:min(50%,290px);margin:0;border:1px solid var(--line2);border-radius:12px;overflow:hidden;background:var(--panel);box-shadow:0 26px 60px rgba(0,0,0,.6)}
 html[dir="rtl"] .portrait{transform:translate(50%,-50%) rotate(1.6deg)}
 .portrait img{width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;object-position:50% 22%;filter:saturate(.96) contrast(1.03)}
 .portrait figcaption{position:absolute;inset-inline:0;bottom:0;padding:26px 14px 10px;background:linear-gradient(transparent,rgba(6,6,8,.9));color:var(--gold2);font-size:11px;letter-spacing:.18em;text-align:center}
 .prop{position:absolute;color:var(--gold);opacity:.62;stroke-width:1.4;fill:none;stroke:currentColor}
-.prop-camera{width:26%;inset-inline-start:4%;bottom:6%}
-.prop-clapper{width:24%;inset-inline-start:6%;top:7%}
-.prop-reel{width:20%;inset-inline-end:5%;bottom:12%}
-.prop-lamp{width:20%;inset-inline-end:7%;top:4%}
+.prop-camera{width:23%;inset-inline-start:2.5%;bottom:7%}
+.prop-clapper{width:21%;inset-inline-start:3%;top:6%}
+.prop-reel{width:17%;inset-inline-end:4%;bottom:10%}
+.prop-lamp{width:17%;inset-inline-end:5%;top:5%}
 .prop .fill{fill:currentColor;stroke:none;opacity:.18}
-.lamp-glow{position:absolute;inset-inline-end:9%;top:12%;width:26%;aspect-ratio:1;border-radius:50%;background:radial-gradient(closest-side,rgba(227,196,106,.45),transparent 72%);filter:blur(6px);pointer-events:none}
+.lamp-glow{position:absolute;inset-inline-end:6%;top:9%;width:22%;aspect-ratio:1;border-radius:50%;background:radial-gradient(closest-side,rgba(227,196,106,.45),transparent 72%);filter:blur(6px);pointer-events:none}
 
 /* ---------- work ---------- */
 section{padding-block:clamp(38px,5vw,72px)}
@@ -114,14 +114,14 @@ section{padding-block:clamp(38px,5vw,72px)}
 .card:hover{border-color:var(--line2);transform:translateY(-4px);box-shadow:var(--shadow)}
 .card .media{position:relative;background:#07070a;overflow:hidden}
 .card .media video{width:100%;aspect-ratio:9/16;object-fit:cover;display:block;background:#07070a}
-.card.w-heater .media video{aspect-ratio:701/786;object-fit:cover}
 .card .media::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 55%,rgba(5,5,7,.55));pointer-events:none}
 .play{position:absolute;inset-inline-start:50%;top:50%;transform:translate(-50%,-50%);width:46px;height:46px;border-radius:50%;border:1px solid rgba(255,255,255,.5);background:rgba(8,8,10,.42);backdrop-filter:blur(4px);display:grid;place-items:center;color:#fff;cursor:pointer;z-index:2;transition:.2s}
 .card.playing .play{opacity:0;pointer-events:none}
 .play svg{width:15px;height:15px;fill:currentColor}
-.card .cat{position:absolute;inset-inline:14px;bottom:12px;z-index:2;font-family:Marcellus,serif;letter-spacing:.22em;font-size:10.5px;color:var(--gold2)}
-.card .cap{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:13px 14px}
-.card .cap b{font-weight:600;font-size:13.5px}
+.card .cat{font-family:Marcellus,Georgia,serif;letter-spacing:.22em;font-size:9.5px;color:var(--gold2);text-transform:uppercase;line-height:1.5}
+.card .cap{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 14px 14px}
+.card .cap .t{min-width:0}
+.card .cap b{display:block;font-weight:600;font-size:13.5px;margin-top:1px}
 .card .dur{font-size:11px;color:var(--dim);white-space:nowrap}
 
 /* ---------- services ---------- */
@@ -256,7 +256,7 @@ footer{border-top:1px solid var(--line);background:linear-gradient(180deg,var(--
       <div class="stage" id="about">
         <div class="grid-lines"></div>
         <div class="lamp-glow"></div>
-        <svg class="prop prop-clapper" viewBox="0 0 120 90" aria-hidden="true"><path d="M14 36h92v46H14z"/><path d="M14 36l90-16 4 16z"/><path d="M34 33l8-1.6M54 29.5l8-1.6M74 26l8-1.6M94 22.5l8-1.6"/></svg>
+        <svg class="prop prop-clapper" viewBox="0 0 120 92" aria-hidden="true"><path d="M14 38h92v44H14z"/><path d="M14 38 106 22l3 14H14z"/><path d="M34 35.2 42 33M54 31.8 62 29.6M74 28.4 82 26.2M94 25 102 22.8"/><path d="M20 50h80"/><circle cx="14" cy="38" r="3"/></svg>
         <svg class="prop prop-camera" viewBox="0 0 120 80" aria-hidden="true"><rect x="8" y="24" width="66" height="44" rx="7"/><circle cx="41" cy="46" r="16"/><circle cx="41" cy="46" r="7.5"/><path d="M74 36l16-9v36l-16-9z"/><rect x="22" y="12" width="26" height="12" rx="3"/><circle cx="66" cy="32" r="2.5" class="fill"/></svg>
         <svg class="prop prop-reel" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="34"/><circle cx="50" cy="50" r="7"/><circle cx="50" cy="24" r="7"/><circle cx="72" cy="38" r="7"/><circle cx="72" cy="62" r="7"/><circle cx="50" cy="76" r="7"/><circle cx="28" cy="62" r="7"/><circle cx="28" cy="38" r="7"/></svg>
         <svg class="prop prop-lamp" viewBox="0 0 120 140" aria-hidden="true"><path d="M38 18h44l12 36H26z"/><circle cx="60" cy="34" r="13" class="fill"/><path d="M60 54v44M60 98l-20 34M60 98l20 34M60 98v34M36 132h48"/></svg>
@@ -283,36 +283,32 @@ footer{border-top:1px solid var(--line);background:linear-gradient(180deg,var(--
           <div class="media">
             <video src="assets/web_ad-grill.mp4" poster="assets/p-grill.jpg" muted loop playsinline preload="metadata" aria-label="إعلان شواية"></video>
             <button class="play" type="button" aria-label="Play"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></button>
-            <div class="cat">Digital Design</div>
           </div>
-          <div class="cap"><b data-en="Grill ad">إعلان شواية</b><span class="dur" data-en="17 sec">١٧ ثانية</span></div>
+          <div class="cap"><div class="t"><div class="cat">Digital Design</div><b data-en="Grill ad">إعلان شواية</b></div><span class="dur" data-en="17 sec">١٧ ثانية</span></div>
         </article>
 
         <article class="card">
           <div class="media">
             <video src="assets/web_ad-doorbell.mp4" poster="assets/p-doorbell.jpg" muted loop playsinline preload="metadata" aria-label="إعلان جرس باب"></video>
             <button class="play" type="button" aria-label="Play"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></button>
-            <div class="cat">AI Content</div>
           </div>
-          <div class="cap"><b data-en="Doorbell ad">إعلان جرس باب</b><span class="dur" data-en="18 sec">١٨ ثانية</span></div>
+          <div class="cap"><div class="t"><div class="cat">AI Content</div><b data-en="Doorbell ad">إعلان جرس باب</b></div><span class="dur" data-en="18 sec">١٨ ثانية</span></div>
         </article>
 
         <article class="card">
           <div class="media">
             <video src="assets/web_animation.mp4" poster="assets/p-animation.jpg" muted loop playsinline preload="metadata" aria-label="أنيميشن أطفال"></video>
             <button class="play" type="button" aria-label="Play"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></button>
-            <div class="cat">Animation</div>
           </div>
-          <div class="cap"><b data-en="Kids animation">أنيميشن أطفال</b><span class="dur" data-en="24 sec">٢٤ ثانية</span></div>
+          <div class="cap"><div class="t"><div class="cat">Animation</div><b data-en="Kids animation">أنيميشن أطفال</b></div><span class="dur" data-en="24 sec">٢٤ ثانية</span></div>
         </article>
 
         <article class="card w-heater">
           <div class="media">
             <video src="assets/web_ad-heater.mp4" poster="assets/p-heater.jpg" muted loop playsinline preload="metadata" aria-label="إعلان دفاية هواء"></video>
             <button class="play" type="button" aria-label="Play"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></button>
-            <div class="cat">Video Production</div>
           </div>
-          <div class="cap"><b data-en="Heater ad">إعلان دفاية هواء</b><span class="dur" data-en="9 sec">٩ ثواني</span></div>
+          <div class="cap"><div class="t"><div class="cat">Video Production</div><b data-en="Heater ad">إعلان دفاية هواء</b></div><span class="dur" data-en="9 sec">٩ ثواني</span></div>
         </article>
 
       </div>
