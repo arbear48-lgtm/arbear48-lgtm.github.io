@@ -73,3 +73,9 @@ section:has(> .wrap > .work-grid) .section-head{margin-bottom:26px}
 .soon-tile b{color:var(--gold2);font-size:13px;letter-spacing:1px}
 .soon-tile small{color:#8f8779}
 .soon-note{color:#8f8779;font-size:13px;text-align:center;margin-top:14px}
+
+.proj{max-width:820px;margin-inline:auto}
+.proj h2{font-size:20px;color:var(--gold2);margin:24px 0 8px}
+.proj-row{display:flex;gap:12px;border-bottom:1px solid #2a2116;padding:12px 0;font-size:15px}
+.proj-row b{color:var(--gold2);min-width:80px}
+.proj-row span{color:#cfc6b8}
